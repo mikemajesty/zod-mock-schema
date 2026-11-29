@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import { ZodMockSchema } from '../zod-mock-schema.js';
 
 describe('Unsupported Schema Types', () => {

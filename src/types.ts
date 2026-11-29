@@ -14,8 +14,6 @@ export type ZodCheckMaxLengthDef = z.core.$ZodCheckMaxLengthDef;
 export type ZodCheckMinSizeDef = z.core.$ZodCheckMinSizeDef;
 export type ZodCheckMaxSizeDef = z.core.$ZodCheckMaxSizeDef;
 
-export type BrazilianFormat = 'cpf' | 'cnpj' | 'rg' | 'phoneBR' | 'cep';
-
 export type MockValue = string | number | boolean | Date | null | undefined | Record<string, unknown> | any | MockValue[];
 
 // Internal types for runtime properties not typed in z.core
@@ -107,7 +105,6 @@ export type ExtractType<T extends z.ZodType<any>> = z.infer<T>;
 
 /**
  * Main class for generating mock data based on Zod schemas.
- * Supports all Zod types with built-in generators for Brazilian formats.
  * 
  * @template T - The type inferred from the Zod schema
  * 
@@ -115,13 +112,6 @@ export type ExtractType<T extends z.ZodType<any>> = z.infer<T>;
  * ```typescript
  * import { z } from 'zod';
  * import { ZodMockSchema } from './zod-mock-schema';
- * 
- * const schema = z.object({
- *   id: z.string().uuid(),
- *   name: z.string(),
- *   email: z.string().email(),
- *   cpf: z.string().meta({ format: 'cpf' })
- * });
  * 
  * const mock = new ZodMockSchema(schema);
  * const data = mock.generate();

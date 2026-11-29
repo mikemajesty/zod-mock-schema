@@ -35,51 +35,7 @@ export class Constants {
   static readonly DEFAULT_ANY_NUMBER_MAX = 100;
   static readonly DEFAULT_ANY_ARRAY_LENGTH = 2;
 
-  // Brazilian format mock data
-  static readonly BRAZILIAN_MOCK_DATA = {
-    cpf: [
-      "12345678909",
-      "52998224725",
-      "11144477735",
-      "86473782905",
-      "40723177808"
-    ],
-    cnpj: [
-      "11222333000181",
-      "60676960000106",
-      "06990590000123",
-      "33112511000130",
-      "00111222000189"
-    ],
-    rg: [
-      "238192611",
-      "110209394",
-      "202455518",
-      "437062053",
-      "207022689"
-    ],
-    phoneBR: [
-      "11987654321",
-      "21998765432",
-      "31991234567",
-      "41992345678",
-      "51993456789"
-    ],
-    cep: [
-      "01001000",
-      "20040010",
-      "30130010",
-      "80010000",
-      "90010000"
-    ]
-  } as const;
-
   // Format identifiers for schema validation
-  static readonly FORMAT_CPF = 'cpf';
-  static readonly FORMAT_CNPJ = 'cnpj';
-  static readonly FORMAT_RG = 'rg';
-  static readonly FORMAT_PHONE_BR = 'phoneBR';
-  static readonly FORMAT_CEP = 'cep';
   static readonly FORMAT_EMAIL = 'email';
   static readonly FORMAT_REGEX = 'regex';
   static readonly FORMAT_URL = 'url';

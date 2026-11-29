@@ -4,8 +4,6 @@
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![TypeScript Ready](https://img.shields.io/badge/TypeScript-Ready-blue.svg)
 
-**Simple, type-safe mock data generator for Zod schemas with built-in Brazilian format support 🇧🇷**
-
 A developer-friendly, class-based utility for generating realistic test data from Zod schemas. Perfect for testing, prototyping, and fixtures — with zero configuration and maximum type safety.
 
 ## ✨ Why Choose This Library?
@@ -15,12 +13,6 @@ A developer-friendly, class-based utility for generating realistic test data fro
 - **Zero configuration** — works out of the box with any Zod schema
 - **Type-safe overrides** — full TypeScript intellisense and validation
 - **Intuitive seeding** — `mock.seed(123)` for deterministic tests
-
-### 🇧🇷 **Brazilian Format Support**
-- **CPF, CNPJ, RG** — built-in Brazilian document formats
-- **CEP** — postal code generation
-- **Phone BR** — Brazilian phone numbers
-- **Zero dependencies** — no extra libraries needed
 
 ### ⚡ **Developer Experience**
 - **Faker.js integration** — realistic, locale-aware fake data
@@ -185,52 +177,6 @@ userMock.generateMany(3, {
   overrides: { department: 'Engineering' }
 });
 ```
----
-## 🇧🇷 Brazilian Formats
-
-Generate valid Brazilian documents and identifiers with zero configuration:
-
-```ts
-import { ZodMockSchema, BrazilianFormat } from '@mikemajesty/zod-mock-schema';
-
-const userSchema = z.object({
-  cpf: z.string().meta({ format: 'cpf' }),      // 11-digit CPF
-  cnpj: z.string().meta({ format: 'cnpj' }),   // 14-digit CNPJ
-  rg: z.string().meta({ format: 'rg' }),       // Brazilian ID
-  phone: z.string().meta({ format: 'phoneBR' }), // BR phone number
-  cep: z.string().meta({ format: 'cep' }),     // Postal code
-});
-
-const mock = new ZodMockSchema(userSchema);
-const user = mock.generate();
-// {
-//   cpf: "52998224725",
-//   cnpj: "60676960000106",
-//   rg: "238192611",
-//   phone: "11987654321",
-//   cep: "01001000"
-// }
-
-// TypeScript support for format validation
-const format: BrazilianFormat = 'cpf'; // Type-safe!
-```
-```
-
-### Why This Matters
-
-Brazilian formats require specific validation rules that generic mock generators don't understand. This library provides:
-
-- ✅ **Pre-validated samples** — all generated values pass real validation
-- ✅ **No external APIs** — works offline, no rate limits
-- ✅ **Deterministic with seeds** — same seed = same CPF/CNPJ
-- ✅ **Works in arrays and nested objects** — generate multiple documents easily
-
-```ts
-// Generate multiple users with valid Brazilian docs
-const users = mock.generateMany(10);
-users.forEach(u => console.log(u.cpf)); // All valid CPFs
-```
-
 ---
 
 ## 🧠 Full Zod Schema Support
@@ -425,12 +371,6 @@ Configuration options for generating a single mock object.
 
 #### `MockManyOptions<T>`
 Extends `MockOptions<T>` for batch generation.
-
-#### `BrazilianFormat`
-Type-safe union of Brazilian format identifiers:
-```ts
-type BrazilianFormat = 'cpf' | 'cnpj' | 'rg' | 'phoneBR' | 'cep';
-```
 
 ---
 

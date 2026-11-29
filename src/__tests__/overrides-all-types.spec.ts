@@ -302,26 +302,6 @@ describe('Overrides for All Zod Types', () => {
     });
   });
 
-  describe('Brazilian Formats Override', () => {
-    it('should override CPF format', () => {
-      const schema = z.string().meta({ format: 'cpf' });
-      const mock = new ZodMockSchema(schema);
-      const customCPF = '99999999999';
-      const result = mock.generate({ overrides: customCPF });
-      
-      expect(result).toBe(customCPF);
-    });
-
-    it('should override CNPJ format', () => {
-      const schema = z.string().meta({ format: 'cnpj' });
-      const mock = new ZodMockSchema(schema);
-      const customCNPJ = '99999999999999';
-      const result = mock.generate({ overrides: customCNPJ });
-      
-      expect(result).toBe(customCNPJ);
-    });
-  });
-
   describe('Multiple Overrides in generateMany', () => {
     it('should apply same override to all generated items', () => {
       const schema = z.string();

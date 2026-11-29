@@ -65,25 +65,28 @@ export declare class ZodMockSchema<T> {
     factory: MockFactory<T, TResult>;
   }): TResult[];
   generateMany<D extends T>(count: number, options?: MockManyOptions<T>): D[];
-  
-  /**
-   * Gets mock data for Brazilian-specific formats.
-   * 
-   * @returns {Object} An object containing valid Brazilian data:
-   * - `cpf`: Valid Brazilian CPF number
-   * - `cnpj`: Valid Brazilian CNPJ number
-   * - `rg`: Valid Brazilian RG number
-   * - `phoneBR`: Valid Brazilian phone number
-   * - `cep`: Valid Brazilian postal code
+
+    /**
+   * Creates a new `ZodMockSchema` instance with its generic type automatically
+   * inferred from the given Zod schema.
+   *
+   * Unlike `new ZodMockSchema(schema)` — which cannot infer `T` from a
+   * `z.ZodSchema<T>` argument and falls back to `unknown` — this static factory
+   * ties `T` to `z.infer<S>`, so `factory` callbacks and return types are fully
+   * typed.
+   *
+   * @template S - The Zod schema type (any `z.ZodType`).
+   * @param {S} schema - The Zod schema used to generate mock data.
+   * @returns {ZodMockSchema<z.infer<S>>} A mock instance whose `T` is the inferred output type of the schema.
    * @example
-   * const brData = userMock.getBralizilianMockedData();
-   * console.log(brData.cpf); // "123.456.789-09"
+   * const roleMock = ZodMockSchema.create(RoleEntitySchema);
+   * // roleMock: ZodMockSchema<InferSchema<typeof RoleEntitySchema>>
+   *
+   * roleMock.generate({
+   *   overrides: { name: 'ADMIN' },
+   *   factory: (data) => new RoleEntity(data), // data is fully typed ✅
+   * });
    */
-  getBralizilianMockedData(): {
-    cpf: string;
-    cnpj: string;
-    rg: string;
-    phoneBR: string;
-    cep: string;
-  };
+  static create<S extends z.ZodType>(schema: S): ZodMockSchema<z.infer<S>>;
+
 }

@@ -24,10 +24,6 @@
     "schema",
     "typescript",
     "type-safe",
-    "brazilian",
-    "cpf",
-    "cnpj",
-    "brazil",
     "fixtures",
     "test-data",
     "mock-generator"
@@ -36,17 +32,18 @@
   "license": "MIT",
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
-    "randexp": "^0.5.3"
+    "@typespec/compiler": "^1.11.0",
+    "randexp": "^0.7.0"
   },
   "peerDependencies": {
     "zod": "latest"
   },
   "devDependencies": {
-    "@jest/globals": "^30.5.1",
+    "@jest/globals": "^30.5.2",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.10.1",
-    "jest": "^30.5.1",
-    "ts-jest": "^29.4.12",
+    "@types/node": "^26.6.11",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
   },
@@ -55,7 +52,7 @@
     "dev": "tsc --watch",
     "type-check": "tsc --noEmit",
     "prepublishOnly": "npm run build",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config=jest.config.cjs"
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --config ./jest.config.cjs"
   },
   "files": [
     "dist",
