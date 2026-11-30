@@ -36,9 +36,9 @@ export class ZodMockSchema<T> {
   }
 
   static create<S extends z.ZodType>(schema: S): ZodMockSchema<z.infer<S>> {
-    return new ZodMockSchema(schema) as ZodMockSchema<z.infer<S>>;
+    return new ZodMockSchema(schema as z.ZodType<z.infer<S>>);
   }
-
+  
   generate<TResult>(
     options: MockOptions<T, TResult> & { factory: MockFactory<T, TResult> },
   ): TResult;
@@ -508,7 +508,7 @@ export class ZodMockSchema<T> {
         } else {
           regexGenerator.max = Constants.DEFAULT_REGEX_MAX;
         }
-        
+
         return regexGenerator.gen();
       }
     }
