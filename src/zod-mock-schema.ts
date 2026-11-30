@@ -288,9 +288,7 @@ export class ZodMockSchema<T> {
       ] as const;
 
       const isCoerce = coercedTypes.some(
-        (Type) =>
-          out instanceof Type &&
-          out.def.coerce === true,
+        (Type) => out instanceof Type && out.def.coerce === true,
       );
 
       if (isCoerce) {
@@ -496,19 +494,23 @@ export class ZodMockSchema<T> {
     if (format === Constants.FORMAT_REGEX) {
       const stringWithDef = schema as unknown as ZodStringWithPublicProps;
       const regexCheck = stringWithDef.def.checks?.find(
-        (c: ZodCheck) => (c._zod.def as ZodCheckRegexDef).format === "regex",
+        (c) => (c._zod.def as ZodCheckRegexDef).format === "regex",
       ) as ZodCheckRegex | undefined;
-      const regexPattern = (regexCheck?._zod.def as ZodCheckRegexDef)?.pattern;
-      const regexGenerator = new RandExp(regexPattern);
 
-      regexGenerator.randInt = (min: number, max: number) =>
-        this.faker.number.int({ min, max });
+      if (regexCheck) {
+        const regexPattern = (regexCheck._zod.def as ZodCheckRegexDef)?.pattern;
+        const regexGenerator = new RandExp(regexPattern);
+        regexGenerator.randInt = (min, max) =>
+          this.faker.number.int({ min, max });
 
-      if (maxLength) {
-        regexGenerator.max = maxLength;
+        if (maxLength) {
+          regexGenerator.max = maxLength;
+        } else {
+          regexGenerator.max = Constants.DEFAULT_REGEX_MAX;
+        }
+        
+        return regexGenerator.gen();
       }
-
-      return regexGenerator.gen();
     }
 
     if (

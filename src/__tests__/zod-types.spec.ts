@@ -775,12 +775,66 @@ describe("Seed Support", () => {
   describe("Coerce pipe", () => {
     it("should throw for coerce pipes", () => {
       const schema = z.object({
-        value: z.string().pipe(z.coerce.number())
+        value: z.string().pipe(z.coerce.number()),
       });
       const mock = new ZodMockSchema(schema);
 
-
       expect(() => mock.generate()).toThrow(/Pipe with coerce/);
+    });
+  });
+
+  describe("Regex check", () => {
+    it("should generate a string that satisfies .regex(/:/)", () => {
+      const schema = z.string().regex(/:/);
+      const mock = new ZodMockSchema(schema);
+      const data = mock.generate();
+
+      expect(data).toContain(":");
+    });
+
+    it("should generate a string that satisfies a more expressive regex", () => {
+      const schema = z.string().regex(/^[a-z]+:[a-z]+$/);
+      const mock = new ZodMockSchema(schema);
+      const data = mock.generate();
+
+      expect(data).toMatch(/^[a-z]+:[a-z]+$/);
+    });
+  });
+
+  describe("Regex + transform", () => {
+    it('should generate a string with ":" and apply the transform', () => {
+      const Name = z
+        .string()
+        .regex(/^[a-z]+:[a-z]+$/)
+        .transform((value) => value.trim().replace(/ /g, "_").toLowerCase());
+
+      const schema = z.object({ name: Name });
+      const mock = new ZodMockSchema(schema);
+      const data = mock.generate();
+
+      expect(data.name).toContain(":");
+      expect(data.name).toBe(data.name.toLowerCase());
+      expect(data.name).not.toContain(" ");
+    });
+
+    it("should respect the regex even with overrides", () => {
+      const Name = z
+        .string()
+        .regex(/^[a-z]+:[a-z]+$/)
+        .transform((value) => value.trim().replace(/ /g, "_").toLowerCase());
+
+      const schema = z.object({ name: Name });
+      const mock = new ZodMockSchema(schema);
+      const data = mock.generate({ overrides: { name: "user:read" } });
+
+      expect(data.name).toBe("user:read");
+    });
+    it("should keep regex-generated strings short when there is no maxLength", () => {
+      const schema = z.string().regex(/^[a-z]+:[a-z]+$/);
+      const mock = new ZodMockSchema(schema);
+      const data = mock.generate();
+
+      expect(data.length).toBeLessThanOrEqual(50);
     });
   });
 });

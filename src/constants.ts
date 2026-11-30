@@ -13,6 +13,7 @@ export class Constants {
   static readonly DEFAULT_ARRAY_MAX_LENGTH = 1;
   static readonly DEFAULT_RECORD_MIN_PROPERTIES = 1;
   static readonly DEFAULT_RECORD_MAX_PROPERTIES = 3;
+  static readonly DEFAULT_REGEX_MAX = 10
 
   // Default numeric constraints
   static readonly DEFAULT_BIGINT_MIN = BigInt(1);
